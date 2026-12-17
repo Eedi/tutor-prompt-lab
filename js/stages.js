@@ -554,7 +554,7 @@ function viewJudge() {
       ${r.train ? metrics(r.train, ver) : none()}${testCells}
       <td>${more}${first ? `<a href="#" class="danger" data-act="judge-delete" data-v="${esc(`${r.judge.promptId}:${r.judge.v}`)}">Delete</a>` : ''}</td></tr>`;
   };
-  const sub = `<th title="How often it agrees with the label">Agrees</th><th title="How often it finds ${esc(helpName('appropriate_scaffold'))}">Sensitivity</th><th title="How often it finds the other labels">Specificity</th><th class="split" title="The average gap between how sure the judge said it was and how often it was right">Calibration</th>`;
+  const sub = `<th title="How often it agrees with the label">Agrees</th><th title="How often it finds ${esc(helpName('appropriate_scaffold'))}">Sensitivity</th><th title="How often it finds the other labels">Specificity</th><th class="split" title="The average gap between how sure the judge said it was and how often it was right">Calibration Error</th>`;
   const detail = sel && (J.split === 'test' ? sel.test : sel.train);
   const segBtn = (on) => (on ? 'class="on" aria-current="true"' : 'class="secondary outline"');
   const sw = sel ? `<div class="seg" role="group"><button ${segBtn(J.split !== 'test')} data-act="judge-split" data-v="dev">Train</button><button ${segBtn(J.split === 'test')} data-act="judge-split" data-v="test" ${sel.test ? '' : `disabled title="${sel.version?.committed ? 'No test reply judged yet' : 'Commit this version to see its test results'}"`}>Test</button></div>` : '';

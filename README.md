@@ -46,7 +46,7 @@ four sources, shown as datasets in the Data view.
 
 <table align="center">
 <tr><th>Example of labeled breakpoint with golden responses</th></tr>
-<tr><td><img width="800" alt="Example of labeled breakpoint with golden responses" src="https://github.com/user-attachments/assets/a530a77a-ffae-4760-acd6-f7f7e5e7f283" /></td></tr>
+<tr><td><img width="800" alt="Example of labeled breakpoint with golden responses" src="demo_screenshots/labeled-breakpoint.png" /></td></tr>
 </table>
 
 | Dataset | Split | What it holds |
@@ -80,7 +80,7 @@ In addition to the message rating, a judge may optionally output additional judg
 
 <table align="center">
 <tr><th>Overview of judge prompt tuning</th></tr>
-<tr><td><img width="800" alt="Overview of judge prompt tuning" src="https://github.com/user-attachments/assets/4c588ce7-1935-4441-86df-9103c5cfb53d" /></td></tr>
+<tr><td><img width="800" alt="Overview of judge prompt tuning" src="demo_screenshots/judge-tuning.png" /></td></tr>
 </table>
 
 
@@ -103,7 +103,7 @@ rated Appropriate Scaffolding, with a person's label in place of the judge's ver
 
 <table align="center">
 <tr><th>Overview of tutor prompt experiments</th></tr>
-<tr><td><img width="800" alt="Prompt lab Prod. Experiments overview" src="https://github.com/user-attachments/assets/3b754e94-d447-4f59-afa3-6fe6ac97ef3a" /></td></tr>
+<tr><td><img width="800" alt="Prompt lab Prod. Experiments overview" src="demo_screenshots/prod-experiments.png" /></td></tr>
 </table>
 
 #### Production
