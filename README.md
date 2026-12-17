@@ -5,10 +5,19 @@ scores the replies. Run locally with no install and no server.
 
 ## Getting started with the scaffolding judge
 
-1. Double-click `index.html` and open in a browser.
-2. Go to Import and choose `data/scaffolding-judge-only.json`.
+### Github Pages
+
+1. Visit https://eedi.github.io/tutor-prompt-lab/.
+2. Go to Import and choose `Load scaffolding-judge-only demo`.
 3. Open Settings and paste your Claude API key. You only need it to run experiments with new prompts or the judge. The key stays
   in your browser and is never exported.
+
+### By file
+
+1. Clone the Eedi/tutor-prompt-lab repository.
+2. Double-click `index.html` and open in a browser.
+3. Go to Import and choose `data/scaffolding-judge-only.json`.
+4. Open Settings and paste your Claude API key. 
 
 ## The tuning loop
 
