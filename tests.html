@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Tests</title>
+<style>
+:root { --bg: #fff; --ink: #1d1d1b; --muted: #6b6b66; --pass: #1f6b33; --fail: #9b2c1f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #161615; --ink: #ecebe6; --muted: #9c9b94; --pass: #8fd6a2; --fail: #f0a395; } }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 16px; }
+.pass { color: var(--pass); } .fail { color: var(--fail); } .muted { color: var(--muted); }
+li { margin: 2px 0; } code { font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Tests</h1>
+<p id="summary"></p>
+<ul id="results"></ul>
+<h2>The lab file</h2>
+<p class="muted">Choose data/scaffolding-judge-only.json (or any exported lab file) to check it.</p>
+<input type="file" id="file" accept=".json">
+<ul id="file-results"></ul>
+<script src="js/core.js"></script>
+<script src="js/claude.js"></script>
+<script src="js/schema.js"></script>
+<script src="js/tests.js"></script>
+<script>
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const show = (el, rs) => { el.innerHTML = rs.map((r) => `<li class="${r.pass ? 'pass' : 'fail'}">${r.pass ? '✓' : '✗'} ${esc(r.name)}${r.error ? `<br><code>${esc(r.error)}</code>` : ''}</li>`).join(''); return rs; };
+const rs = show(document.getElementById('results'), runAll(TESTS));
+const failed = rs.filter((r) => !r.pass).length;
+document.getElementById('summary').innerHTML = failed ? `<b class="fail">${failed} of ${rs.length} failed</b>` : `<b class="pass">All ${rs.length} passed</b>`;
+document.title = failed ? `FAIL ${failed}` : `PASS ${rs.length}`;
+document.getElementById('file').addEventListener('change', async (e) => {
+  const L = JSON.parse(await e.target.files[0].text());
+  upgradeLab(L); // as Import does
+  const out = show(document.getElementById('file-results'), runAll(FILE_TESTS, L));
+  document.title += out.every((r) => r.pass) ? ` · file PASS ${out.length}` : ` · file FAIL ${out.filter((r) => !r.pass).length}`;
+});
+</script>
+</body>
+</html>

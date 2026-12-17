@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutor Prompt Lab</title>
+<link rel="stylesheet" id="semantic-css" href="css/semantic-css/pico.min.css">
+<style>
+/* Semantic CSS (linked above) styles the page: type, spacing, forms, buttons, tables, cards (article) and dialogs.
+   These rules add only what it has no part for: the top bar, chat bubbles, label chips, charts and the Data view,
+   all coloured from its variables. */
+:root {
+  /* Semantic CSS grows the base font with the window, to 21px on wide screens. The lab's pages are dense, so it stays at 16px. */
+  --pico-font-size: 100%;
+  --ink: var(--pico-color); --muted: var(--pico-muted-color); --line: var(--pico-muted-border-color);
+  --accent: var(--pico-primary); --accent-ink: var(--pico-primary-inverse);
+  --bg: var(--pico-background-color); --panel: var(--pico-card-background-color); --soft: var(--pico-card-sectioning-background-color);
+  --tutor: color-mix(in srgb, var(--pico-primary) 8%, var(--pico-background-color));
+  --student: color-mix(in srgb, var(--pico-secondary) 10%, var(--pico-background-color));
+  --new: #fff6dc; --mark: #fdeeb5;
+  --right: #e3f3e6; --right-ink: #1f6b33; --much: #fbe4e1; --much-ink: #9b2c1f; --little: #e7ecfa; --little-ink: #2b4aa0; --na: #eeeeea; --na-ink: #55554f;
+  --warn: #b25b00; --warn-bg: #fff3e0; --err-bg: #fdecea; --err-tint: #fdf1ef;
+  --small: 0.875em; --smaller: 0.8125em;
+}
+body.dropping::after { content: "Drop the file to import it"; pointer-events: none; position: fixed; inset: 12px; border: 3px dashed var(--accent); border-radius: 12px; display: grid; place-items: center; font-size: 1.5rem; background: color-mix(in srgb, var(--bg) 85%, transparent); z-index: 50; }
+.muted { color: var(--muted); }
+.spacer { flex: 1; }
+.grow { flex: 1; min-width: 200px; }
+
+/* Top bar */
+#app > header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav.loop { flex-wrap: wrap; }
+nav.loop li.dot, nav.loop li.sep { padding-inline: 0; color: var(--muted); }
+nav.loop .cycle { display: inline-flex; align-items: center; gap: 0.25rem; border: 1px dashed var(--line); border-radius: 999px; padding: 0.125rem 0.5rem; margin-inline: 0.25rem; color: var(--muted); }
+nav.loop .cycle .dot { color: var(--muted); }
+nav.loop button { --pico-form-element-spacing-vertical: 0.375rem; --pico-form-element-spacing-horizontal: 0.875rem; border-radius: 999px; display: inline-flex; align-items: center; gap: 0.375rem; }
+.stage.secondary.outline { --pico-border-color: transparent; --pico-color: var(--pico-color); }
+.badge { font-size: 0.75em; line-height: 1.6; background: var(--line); color: var(--ink); border-radius: 999px; padding: 0 0.5em; }
+.stage.on .badge { background: var(--accent-ink); color: var(--accent); }
+.badge.warn { background: var(--warn-bg); color: var(--warn); }
+.tick { color: var(--right-ink); } .stage.on .tick { color: var(--accent-ink); }
+.notice { font-size: var(--small); color: var(--ink); padding-bottom: 0.5rem; display: flex; gap: 0.75rem; align-items: baseline; flex-wrap: wrap; }
+.job { font-size: var(--small); color: var(--muted); }
+
+/* Layout. Semantic CSS pads body > main; here main sits inside #app. */
+#app > main { padding-block: var(--pico-block-spacing-vertical); }
+section.narrow { max-width: 900px; margin-inline: auto; }
+.row { display: flex; gap: calc(var(--pico-spacing) * 0.5); align-items: center; flex-wrap: wrap; margin-bottom: calc(var(--pico-spacing) * 0.75); }
+.row.wrap { align-items: flex-end; }
+.row > :is(h1, h2, h3) { margin-bottom: 0; }
+.row label, .row :is(input:not([type=checkbox], [type=radio]), select, textarea), .row button { margin-bottom: 0; }
+.row > select { width: auto; flex: 1; }
+.row > input:not([type=checkbox], [type=radio]) { width: auto; flex: 1 1 12rem; }
+.row label.field { flex: 0 1 auto; }
+label.field > :is(select, input, textarea) { display: block; margin-top: calc(var(--pico-spacing) * 0.25); }
+.row .field select { width: auto; max-width: 100%; }
+.card.focus, .card.exemplar { box-shadow: 0 0 0 2px var(--accent), var(--pico-card-box-shadow); }
+.card.errors { background: var(--err-tint); }
+.window { border: 1px solid var(--line); border-radius: var(--pico-border-radius); background: var(--soft); padding: 0.5rem 0.75rem; }
+.window h3 { margin: 0; }
+.warnbox { background: var(--warn-bg); padding: 0.5rem 0.75rem; border-radius: var(--pico-border-radius); }
+.errbox { background: var(--err-bg); padding: 0.5rem 0.75rem; border-radius: var(--pico-border-radius); margin-bottom: var(--pico-spacing); }
+.warntext { color: var(--warn); font-size: var(--smaller); }
+a.danger { color: var(--much-ink); }
+dialog > article.modal { width: min(960px, 100%); max-width: min(960px, 100%); }
+@media (min-width: 768px) { .grid3.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Buttons. Semantic CSS gives the look; these set the lab's variants. */
+.btn.quiet.secondary.outline { --pico-border-color: transparent; }
+.btn.danger.outline { --pico-color: var(--much-ink); --pico-border-color: var(--much-ink); }
+.btn.danger.outline:is(:hover, :focus) { --pico-background-color: var(--much); --pico-color: var(--much-ink); --pico-border-color: var(--much-ink); }
+.btn.secondary.outline.on { --pico-background-color: var(--tutor); --pico-border-color: var(--accent); --pico-color: var(--accent); }
+.btn.small { --pico-form-element-spacing-vertical: 0.25rem; --pico-form-element-spacing-horizontal: 0.625rem; font-size: var(--small); }
+.btn.choice.secondary.outline.yes { --pico-border-color: var(--right-ink); }
+.btn.choice.secondary.outline.no { --pico-border-color: var(--much-ink); }
+.seg[role=group] { width: auto; margin-bottom: 0; }
+.seg[role=group] button { --pico-form-element-spacing-vertical: 0.375rem; font-size: var(--small); }
+
+/* Prompts and requests */
+textarea.prompt { min-height: 340px; font: var(--small)/1.5 var(--pico-font-family-monospace); resize: vertical; }
+.card.exemplar.editing textarea.prompt { min-height: 70vh; }
+pre { white-space: pre-wrap; word-break: break-word; }
+pre.sent, pre.diff { padding: 0.75rem; max-height: 420px; overflow: auto; }
+pre.preview { max-height: 340px; margin: 0; }
+pre.diff .add { background: var(--right); color: var(--right-ink); } pre.diff .del { background: var(--much); color: var(--much-ink); } pre.diff .gap { color: var(--muted); }
+mark { background: var(--mark); color: inherit; }
+.placeholders { gap: 0.375rem; }
+.placeholders .btn { font-family: var(--pico-font-family-monospace); }
+
+/* Chats and replies */
+.chat { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: var(--pico-spacing); }
+.msg { padding: 0.5rem 0.75rem; border-radius: var(--pico-border-radius); max-width: 80%; white-space: pre-wrap; }
+.msg .who { display: block; font-size: var(--smaller); color: var(--muted); }
+.msg.tutor { background: var(--tutor); align-self: flex-start; }
+.msg.student { background: var(--student); align-self: flex-end; }
+.msg.original { opacity: 0.55; }
+.msg.original .who::after { content: " · in the real chat"; }
+.msg.new { background: var(--new); outline: 2px solid var(--accent); max-width: 90%; }
+.reply { border: 1px solid var(--line); border-radius: var(--pico-border-radius); padding: 0.75rem; margin-bottom: var(--pico-spacing); }
+.reply .meta, .card .meta:not(.question) { display: flex; gap: 0.5rem; font-size: var(--smaller); color: var(--muted); flex-wrap: wrap; margin-bottom: 0.5rem; }
+.reply .text { white-space: pre-wrap; margin-bottom: 0.5rem; }
+.verdict, .labelline { margin-top: 0.25rem; }
+.verdict details { margin: 0.25rem 0 0; }
+.chip { display: inline-block; font-size: var(--smaller); line-height: 1.6; border-radius: 999px; padding: 0 0.5em; }
+.chip.appropriate_scaffold { background: var(--right); color: var(--right-ink); } .chip.over_scaffold { background: var(--much); color: var(--much-ink); }
+.chip.under_scaffold { background: var(--little); color: var(--little-ink); } .chip.not_applicable, .chip.unsure { background: var(--na); color: var(--na-ink); }
+.ask { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-top: var(--pico-spacing); padding-top: var(--pico-spacing); border-top: 1px solid var(--line); }
+.ask > span { flex-basis: 100%; }
+.ask .btn { margin-bottom: 0; }
+.ask .toggle { display: inline-flex; align-items: center; gap: 0.25rem; cursor: pointer; font-size: var(--small); margin: 0; } .ask .toggle input { margin: 0; }
+.msg .who a { font-size: inherit; }
+.pager { display: flex; gap: 0.625rem; align-items: center; margin-bottom: var(--pico-spacing); }
+.card.focus .pager { margin: var(--pico-spacing) 0 0; padding-top: var(--pico-spacing); border-top: 1px solid var(--line); }
+a.why { font-size: var(--smaller); margin-left: 0.375rem; white-space: nowrap; }
+.whytext { font-size: var(--small); background: var(--soft); border-radius: var(--pico-border-radius); padding: 0.375rem 0.625rem; margin-top: 0.25rem; white-space: pre-wrap; }
+.whytext dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.125rem 0.75rem; margin: 0; white-space: normal; } .whytext dt { color: var(--muted); } .whytext dd { margin: 0; }
+.question { background: var(--soft); border: 1px solid var(--line); border-radius: var(--pico-border-radius); padding: 0.5rem 0.75rem; margin-bottom: var(--pico-spacing); }
+.question.unavailable { color: var(--muted); font-style: italic; }
+ol.opts { list-style: none; padding: 0; margin: 0.375rem 0 0; } ol.opts li { margin: 0.125rem 0; }
+
+/* Tables */
+table.list .clip { max-width: 420px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+table.acc tr[data-act], table.versions td[data-act] { cursor: pointer; }
+table.acc tr.on td, table.versions tr.on td { background-color: var(--tutor); }
+table.versions tr.hover td { background-color: var(--soft); }
+table.versions td:nth-child(3) { white-space: nowrap; }
+table.judges { --pico-spacing: 0.5rem; font-size: var(--smaller); }
+table.judges :is(td, th) { white-space: nowrap; } table.judges td:first-child { white-space: normal; min-width: 260px; } table.judges td:last-child { width: 1%; }
+table.judges td:not(:first-child) { vertical-align: middle; } table.judges th[colspan] { text-align: center; }
+table.judges .split, table.judges tr:first-child th:first-child, table.judges td:first-child { border-right: 1px solid var(--line); }
+table.matrix { --pico-spacing: 0.625rem; width: auto; font-size: var(--smaller); }
+table.matrix :is(th, td) { border: 1px solid var(--line); text-align: center; }
+table.matrix td.diag { background-color: var(--right); } table.matrix td.shown { background-color: var(--err-tint); box-shadow: inset 0 0 0 1px var(--much); }
+table.matrix th[data-act] { cursor: pointer; color: var(--accent); } table.matrix tr.on th { background-color: var(--tutor); }
+details.evaluations summary { font-weight: 600; }
+
+/* Tutor */
+.results { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: flex-end; margin-bottom: var(--pico-spacing); }
+.results .big { margin: 0.125rem 0 0.25rem; } .results .big b { font-size: 2rem; }
+.results .facts { display: flex; flex-direction: column; gap: 0.125rem; } .results .facts b { font-size: 1.25rem; }
+.mix { display: flex; gap: 2px; margin-bottom: var(--pico-spacing); }
+.mix .chip { border-radius: 4px; padding: 0.25em 0.5em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; text-align: center; }
+.toggles { gap: 0.75rem; }
+.needbar { margin-bottom: calc(var(--pico-spacing) * 0.75); } .needbar > .row { margin-bottom: 0; gap: 0.75rem; } .needbar a { font-size: var(--small); } .needbar .row > .muted { font-size: var(--small); }
+.needbar .toggle { display: inline-flex; align-items: center; gap: 0.375rem; cursor: pointer; font-size: var(--small); margin: 0; } .needbar .toggle input { margin: 0; }
+.needopts { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.375rem 1rem; background: var(--soft); border: 1px solid var(--line); border-radius: var(--pico-border-radius); padding: 0.5rem 0.75rem; margin-top: 0.5rem; }
+.needopts .toggle { min-width: 0; align-items: flex-start; } .needopts .toggle > span:not(.muted) { overflow-wrap: anywhere; } .needopts .toggle .muted { white-space: nowrap; }
+.needopts p { grid-column: 1 / -1; margin: 0.25rem 0 0; font-size: var(--smaller); }
+.row.filters { flex-wrap: nowrap; } .row.filters label.field { flex: 1 1 0; min-width: 0; font-size: var(--small); }
+.row.filters .field select { width: 100%; font-size: var(--small); --pico-form-element-spacing-vertical: 0.375rem; --pico-form-element-spacing-horizontal: 0.625rem; padding-right: 1.75rem; text-overflow: ellipsis; }
+.toggles .toggle { display: inline-flex; align-items: center; gap: 0.25rem; cursor: pointer; font-size: var(--small); }
+.toggles label.compact { display: inline-flex; align-items: center; gap: 0.375rem; font-size: var(--small); margin: 0; }
+.toggles label.compact select { width: auto; margin: 0; font-size: var(--small); --pico-form-element-spacing-vertical: 0.25rem; --pico-form-element-spacing-horizontal: 0.5rem; padding-right: 1.75rem; }
+.versionscard .history { margin-top: var(--pico-spacing); border-top: 1px solid var(--line); padding-top: var(--pico-spacing); }
+.switches { gap: 1.5rem; }
+.checkline { display: flex; gap: 0.5rem; align-items: center; }
+
+/* Charts */
+svg.chart { width: 100%; height: auto; font-size: 12px; }
+svg.chart.versions { display: block; margin: 0 auto var(--pico-spacing); }
+svg.chart.versions .bar { cursor: pointer; } svg.chart.versions .hit { fill: transparent; } svg.chart.versions .bar.hover .hit { fill: var(--soft); }
+svg.chart.versions .bar.on .hit { fill: var(--tutor); stroke: var(--accent); stroke-width: 1.5; }
+svg.chart.versions .fill { fill: var(--right-ink); opacity: 0.8; } svg.chart.versions .fill.over_scaffold { fill: var(--much-ink); } svg.chart.versions .fill.under_scaffold { fill: var(--little-ink); }
+svg.chart.versions .bar.faded .fill, svg.chart.versions .bar.faded .err, svg.chart.versions .bar.faded .val { opacity: 0.3; }
+svg.chart.versions .val { text-anchor: middle; font-size: 11px; }
+svg.chart .lbl { text-anchor: middle; font-weight: 600; } svg.chart .grp { stroke: var(--muted); }
+svg.chart .lbl, svg.chart .val { fill: var(--ink); } svg.chart .tick { fill: var(--muted); text-anchor: middle; }
+svg.chart .grid { stroke: var(--line); } svg.chart .fill { fill: var(--accent); opacity: 0.75; } svg.chart .err { stroke: var(--ink); stroke-width: 2; }
+svg.chart.cal { max-width: 340px; } svg.chart .diag { stroke: var(--muted); stroke-dasharray: 4 4; } svg.chart .dot { fill: var(--accent); opacity: 0.8; }
+svg.mini { vertical-align: middle; } svg.mini .track { fill: var(--line); } svg.mini .fill { fill: var(--accent); opacity: 0.75; } svg.mini .err { stroke: var(--ink); stroke-width: 2; }
+span.ci { white-space: nowrap; } span.ci svg.mini { width: 90px; }
+
+/* Import */
+.drop { display: block; border: 2px dashed var(--line); border-radius: var(--pico-border-radius); padding: 2.25rem; text-align: center; cursor: pointer; margin-bottom: var(--pico-block-spacing-vertical); }
+.drop:hover { border-color: var(--accent); }
+
+/* Data */
+.datacols { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--pico-spacing); align-items: start; }
+.chatlist { display: flex; flex-direction: column; gap: 0.25rem; }
+.chatlist button { text-align: left; font-size: var(--small); background: var(--panel); border: 1px solid var(--line); border-radius: var(--pico-border-radius); padding: 0.375rem 0.625rem; color: var(--ink); display: flex; flex-direction: column; box-shadow: none; }
+.chatlist button span { font-size: var(--smaller); } .chatlist button.on { border-color: var(--accent); background: var(--tutor); }
+.chatlist :is(h3, h4) { margin: 0.5rem 0 0; font-size: var(--small); } .chatlist h4 { font-weight: 600; color: var(--muted); }
+.chatlist .fold:first-child { margin-top: 0; }
+.chatlist .foldbody { display: flex; flex-direction: column; gap: 0.25rem; padding-left: 0.875rem; }
+.chatlist .fold button { all: unset; cursor: pointer; display: flex; gap: 0.375rem; align-items: baseline; width: 100%; } .chatlist .fold .caret { color: var(--muted); width: 10px; }
+.question.meta { padding: 0.375rem 0.75rem; }
+.metahead { all: unset; cursor: pointer; display: flex; gap: 0.5rem; align-items: baseline; width: 100%; } .metahead .caret { color: var(--muted); width: 10px; }
+.metafield { margin: 0.5rem 0; } .metafield textarea { margin-bottom: 0; font-size: var(--small); } .metafield.gap textarea { border-color: var(--warn); background-color: var(--warn-bg); }
+.metalabel { display: flex; gap: 0.375rem; align-items: baseline; font-size: var(--small); margin-bottom: 0.25rem; } .metalabel a { font-size: var(--smaller); }
+.addmeta { border-top: 1px solid var(--line); padding-top: 0.5rem; margin-top: 0.625rem; }
+.addbp { font-size: var(--smaller); margin: -0.25rem 0 0.25rem 0.25rem; opacity: 0.55; } .addbp:hover { opacity: 1; }
+.bpedit { background: var(--soft); border: 1px solid var(--line); border-radius: var(--pico-border-radius); padding: 0.5rem 0.75rem; margin-bottom: 0.5rem; }
+.bp { border-left: 3px solid var(--accent); padding: 0.25rem 0 0.25rem 0.75rem; margin: 0.375rem 0; } .bphead { font-size: var(--small); margin-bottom: 0.25rem; } .bphead a { font-size: var(--smaller); margin-left: 0.375rem; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; margin-bottom: var(--pico-spacing); align-items: start; }
+.pair > .col { position: sticky; top: 0.75rem; }
+.pair .col { border: 1px solid var(--line); border-radius: var(--pico-border-radius); padding: 0.5rem; } .pair .col.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.pair .msg { max-width: 100%; margin-bottom: 0.375rem; } .pair .labelline :is(a, b) { font-size: var(--smaller); margin-left: 0.375rem; }
+.golden { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; align-items: start; }
+.golden .side { border: 1px solid var(--line); border-radius: var(--pico-border-radius); background: var(--right); padding: 0.5rem 0.625rem; } .golden .side h3 { margin: 0 0 0.375rem; font-size: 1rem; }
+.golden .side.validated { background: var(--soft); } .vlist { display: flex; flex-direction: column; gap: 0.5rem; } .vlist .col { border: 1px solid var(--line); border-radius: var(--pico-border-radius); padding: 0.5rem; background: var(--panel); } .vlist .col.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .vlist .msg { max-width: 100%; margin-bottom: 0.375rem; } .vlist .labelline :is(a, b) { font-size: var(--smaller); margin-left: 0.375rem; }
+.log h3 { font-size: 1rem; margin: var(--pico-spacing) 0 0.25rem; } .log ul { margin: 0; padding-left: 1.25rem; } .log li { font-size: var(--small); } .golden .side .msg .chip { margin-right: 2px; }
+.golden .side .msg { max-width: 100%; background: var(--panel); margin: 0.375rem 0; }
+.expreplies { margin-top: 0.5rem; } .expreplies h3 { margin: 0 0 0.375rem; font-size: 1rem; } .expreplies .msg { margin: 0.5rem 0; }
+.goldacts, .addgold { font-size: var(--smaller); margin-top: 0.25rem; } .goldacts a { margin-right: 0.375rem; } .golden .ask { margin-top: 0.375rem; }
+
+@media (max-width: 800px) { .datacols, .golden, .pair { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .msg { max-width: 95%; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="js/core.js"></script>
+<script src="js/claude.js"></script>
+<script src="js/schema.js"></script>
+<script src="js/io.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/stages.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
