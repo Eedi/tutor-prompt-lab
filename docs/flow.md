@@ -42,7 +42,9 @@ so an evaluation that writes 250 replies is one entry that says "(250 updates)".
 - **Import** reads a JSON lab file. It shows the counts and any `validate()` problems, and won't import a file with
   errors. "Replace the working copy" warns you when there are changes you have not exported, and offers to export
   them first. "Merge into the working copy" shows what would be added and any conflicts before you confirm. After an
-  import, the page opens on Tutor.
+  import, the page opens on Tutor. When the page is served over http(s), such as on GitHub Pages, "Load
+  scaffolding-judge-only demo" fetches `data/scaffolding-judge-only.json` into the same preview. It is hidden from
+  `file://`, where browsers block the fetch.
 - **Data** shows every conversation, one at a time from a list. The list is grouped into Train and Test, and within
   each into the chat's source (`dataset`): Initial Golden Responses, Codebook Development Labeling and Golden
   Responses Batch 2. Every group heading folds (`S.data.closed`). A test conversation has a "Test set" chip beside its

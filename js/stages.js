@@ -101,6 +101,7 @@ function viewImport() {
     ${/Chrome|Edg\//.test(navigator.userAgent) ? '' : '<p class="warnbox">The lab is tested in Chrome and Edge. In this browser, open index.html in Chrome if something does not work.</p>'}
     <label class="drop"><input type="file" accept=".json,application/json" hidden>
       <b>Choose a lab file</b> or drop it here.<br><span class="muted">A lab file is the JSON that Export writes, such as data/scaffolding-judge-only.json.</span></label>
+    ${canFetchDemo() ? '<div class="row"><button class="btn secondary outline" data-act="imp-demo">Load scaffolding-judge-only demo</button></div>' : ''}
     ${w ? `<article class="card"><h2>Working copy</h2>
       <p>From <b>${esc(w.source)}</b>, imported ${esc(fmtDate(w.importedAt))}. ${unexported() ? `<b>${plural(unexported(), 'change')} not exported.</b>` : 'Nothing to export.'}</p>
       ${countsTable(counts(lab()))}
@@ -968,6 +969,7 @@ const stageActions = {
     notice(`Removed break point ${id}.`);
   },
   'imp-cancel': () => { S.pending = null; },
+  'imp-demo': () => takeDemo(),
   'imp-replace': () => {
     const n = unexported();
     if (n) {

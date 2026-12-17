@@ -329,17 +329,28 @@ async function startTestRun(key, commit) {
 }
 
 // ---------- import ----------
-async function takeFile(file) {
-  S.pending = { kind: 'reading', name: file.name };
+const takeFile = (file) => takeText(file.name, () => readFile(file));
+
+// The demo lab, fetched from the site. Only over http(s): browsers block fetch from file://.
+const DEMO_LAB = 'data/scaffolding-judge-only.json';
+const canFetchDemo = () => /^https?:$/.test(location.protocol);
+const takeDemo = () => takeText(DEMO_LAB, async () => {
+  const res = await fetch(DEMO_LAB, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`The demo lab could not be loaded (${res.status}).`);
+  return res.text();
+});
+
+// Reads a lab file into the Import preview, where it is checked and replaces or merges into the working copy.
+async function takeText(name, getText) {
+  S.pending = { kind: 'reading', name };
   S.stage = 'import';
   render();
   try {
-    const text = await readFile(file);
-    const data = JSON.parse(text);
+    const data = JSON.parse(await getText());
     upgradeLab(data);
-    S.pending = { kind: 'json', name: file.name, data, check: validate(data) };
+    S.pending = { kind: 'json', name, data, check: validate(data) };
   } catch (e) {
-    S.pending = { kind: 'bad', name: file.name, error: e.message };
+    S.pending = { kind: 'bad', name, error: e.message };
   }
   S.stage = 'import';
   render();
