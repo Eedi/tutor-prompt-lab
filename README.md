@@ -2,15 +2,17 @@
 
 Use this repository to check whether an AI tutor gives students too much help, and to improve the tutor when it does.
 
-**[Open the prompt lab](https://eedi.github.io/tutor-prompt-lab/)**
+**[Open the prompt lab](https://eedi.github.io/tutor-prompt-lab/)** · [The problem](#the-problem) · [The eval](#the-eval) · [Tutor experiments](#tutor-experiments)
+
+[![Chart of tutor versions in the prompt lab](demo_screenshots/prod-experiments.png)](https://eedi.github.io/tutor-prompt-lab/)
+
+The prompt lab, comparing versions of Eedi's AI tutor. Green is the share of replies with appropriate scaffolding. Red is the
+share that over-scaffold.
 
 This repository includes:
 
-- **The eval**: a rubric, tutor messages labeled by Subject Matter Experts, and an AI judge that applies the rubric.
-- **The prompt lab**: a browser tool for exploring the eval, testing tutor prompts and tuning the judge.
-
-Use the lab to test changes to an AI tutor's system prompt against real tutoring chats, and to tune the judge that
-scores the replies. Run locally with no install and no server.
+- **[The eval](#the-eval)**: a rubric, tutor messages labeled by Subject Matter Experts, and an AI judge that applies the rubric.
+- **[The prompt lab](#the-prompt-lab)**: a browser tool for exploring the eval, testing tutor prompts and tuning the judge.
 
 Built by Eedi, with support from Anthropic's Applied AI team.
 
@@ -34,6 +36,9 @@ This is what the tutor said next, and what a Subject Matter Expert would have sa
 
 The tutor works out that the student needs to multiply 3 by 4, so only the arithmetic is left. The expert asks the student
 to work out which calculation to do.
+
+To see the whole chat, [open the prompt lab](https://eedi.github.io/tutor-prompt-lab/), load the demo, go to Data and choose "Ratio
+in patterns".
 
 ## The eval
 
@@ -79,6 +84,8 @@ four sources, shown as datasets in the Data view.
 
 Every label in the file comes from a Subject Matter Expert. Labels on the Golden Responses Batch 2 chats form the test set for committed judge versions.
 
+[Browse the labeled data in the prompt lab](https://eedi.github.io/tutor-prompt-lab/).
+
 ### Judge tuning
 
 <table align="center">
@@ -99,6 +106,11 @@ Every label in the file comes from a Subject Matter Expert. Labels on the Golden
   'independent check.'
 
 ## The prompt lab
+
+Use the lab to test changes to an AI tutor's system prompt against real tutoring chats, and to tune the judge that
+scores the replies. Run locally with no install and no server.
+
+[Open the prompt lab](https://eedi.github.io/tutor-prompt-lab/), or follow the steps below to load the demo.
 
 ### Getting started
 
@@ -138,6 +150,8 @@ The top bar runs Import · Data │ ↻ Tutor · Review ↻ │ Judge │ Export
 - **Export** downloads your work from this browser to save progress or share with others.
 
 ## Tutor experiments
+
+[Explore these experiments in the prompt lab](https://eedi.github.io/tutor-prompt-lab/).
 
 Each tutor experiment tracks performance across its version history. Experiments re-drive the chats at their break points
 with a new tutor prompt and scores each new reply using a versioned judge. A tutor's score is the share of its replies
