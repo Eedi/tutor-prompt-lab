@@ -106,18 +106,16 @@ Every label in the file comes from a Subject Matter Expert. Labels on the Golden
 Use the lab to test changes to an AI tutor's system prompt against real tutoring chats, and to tune the judge that
 scores the replies. Run locally with no install and no server.
 
-[Open the prompt lab](https://eedi.github.io/tutor-prompt-lab/), or follow the steps below to load the demo.
-
 ### Getting started
 
-#### Github Pages
+#### In your browser
 
 1. Visit https://eedi.github.io/tutor-prompt-lab/.
 2. Go to Import and choose `Load scaffolding-judge-only demo`.
 3. Open Settings and paste your Claude API key. You only need it to run experiments with new prompts or the judge. The key stays
   in your browser and is never exported.
 
-#### By file
+#### From a copy on your computer
 
 1. Clone the Eedi/tutor-prompt-lab repository.
 2. Double-click `index.html` and open in a browser.
