@@ -4,21 +4,21 @@ An AI tutor can give so much help that the student has little left to work out. 
 lead to **cognitive offloading**, where the student hands their thinking to the tutor. Use this repository to measure
 over-scaffolding in an AI tutor, and to improve the tutor's prompt to reduce it.
 
-**[Open the prompt lab](https://eedi.github.io/tutor-prompt-lab/)**
+It includes:
 
-[![Chart of tutor versions in the prompt lab](demo_screenshots/prod-experiments.png)](https://eedi.github.io/tutor-prompt-lab/)
+1. **[The eval](#the-eval)**, which measures over-scaffolding. It has a rubric, tutor messages labeled by Subject Matter Experts,
+   and an AI judge that applies the rubric.
+2. **[The prompt lab](#the-prompt-lab)**, a browser tool for exploring the eval, testing tutor prompts and tuning the judge.
+   **[Open the prompt lab](https://eedi.github.io/tutor-prompt-lab/)**.
+3. **[The tutor experiments](#tutor-experiments)**, which show how Eedi used both to improve its own tutor.
 
-Versions of Eedi's AI tutor, compared in the prompt lab. Green is the share of replies with the right amount of help. Red is
-the share that over-scaffold.
+<p align="center">
+  <a href="https://eedi.github.io/tutor-prompt-lab/"><img width="800" alt="Chart of tutor versions in the prompt lab" src="demo_screenshots/prod-experiments.png" /></a>
+  <br>
+  <sub><em>Versions of Eedi's AI tutor, compared in the prompt lab. Green is the share of replies with the right amount of help. Red is the share that over-scaffold.</em></sub>
+</p>
 
 Built by Eedi, with support from Anthropic's Applied AI team.
-
-## What is in this repository
-
-1. **[The eval](#the-eval)** measures over-scaffolding. It has a rubric, tutor messages labeled by Subject Matter Experts, and an
-   AI judge that applies the rubric.
-2. **[The prompt lab](#the-prompt-lab)** is a browser tool for exploring the eval, testing tutor prompts and tuning the judge.
-3. **[The tutor experiments](#tutor-experiments)** show how Eedi used both to improve its own tutor.
 
 ## An example of over-scaffolding
 
