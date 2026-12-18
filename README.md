@@ -7,7 +7,7 @@ scores the replies. Run locally with no install and no server.
 
 ### Github Pages
 
-1. Visit https://eedi.github.io/tutor-prompt-lab/.
+1. Visit https://eedi.github.io/tutor-prompt-lab/
 2. Go to Import and choose `Load scaffolding-judge-only demo`.
 3. Open Settings and paste your Claude API key. You only need it to run experiments with new prompts or the judge. The key stays
   in your browser and is never exported.
