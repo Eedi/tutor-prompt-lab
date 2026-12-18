@@ -1,7 +1,10 @@
 # Cognitive offloading eval and tutor prompt lab
 
-Use this repository to check whether an AI tutor gives students too much help, and to improve the tutor when it does. It
-includes:
+Use this repository to check whether an AI tutor gives students too much help, and to improve the tutor when it does.
+
+**[Open the prompt lab](https://eedi.github.io/tutor-prompt-lab/)**
+
+This repository includes:
 
 - **The eval**: a rubric, tutor messages labeled by Subject Matter Experts, and an AI judge that applies the rubric.
 - **The prompt lab**: a browser tool for exploring the eval, testing tutor prompts and tuning the judge.
