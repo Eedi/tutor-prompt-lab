@@ -1,27 +1,28 @@
 # Cognitive offloading eval and tutor prompt lab
 
-Use this repository to check whether an AI tutor gives students too much help, and to improve the tutor when it does.
+An AI tutor can give so much help that the student has little left to work out. We call this **over-scaffolding**. It can
+lead to **cognitive offloading**, where the student hands their thinking to the tutor. Use this repository to measure
+over-scaffolding in an AI tutor, and to improve the tutor's prompt to reduce it.
 
-**[Open the prompt lab](https://eedi.github.io/tutor-prompt-lab/)** · [The problem](#the-problem) · [The eval](#the-eval) · [Tutor experiments](#tutor-experiments)
+**[Open the prompt lab](https://eedi.github.io/tutor-prompt-lab/)**
 
 [![Chart of tutor versions in the prompt lab](demo_screenshots/prod-experiments.png)](https://eedi.github.io/tutor-prompt-lab/)
 
-The prompt lab, comparing versions of Eedi's AI tutor. Green is the share of replies with appropriate scaffolding. Red is the
-share that over-scaffold.
-
-This repository includes:
-
-- **[The eval](#the-eval)**: a rubric, tutor messages labeled by Subject Matter Experts, and an AI judge that applies the rubric.
-- **[The prompt lab](#the-prompt-lab)**: a browser tool for exploring the eval, testing tutor prompts and tuning the judge.
+Versions of Eedi's AI tutor, compared in the prompt lab. Green is the share of replies with the right amount of help. Red is
+the share that over-scaffold.
 
 Built by Eedi, with support from Anthropic's Applied AI team.
 
-## The problem
+## What is in this repository
 
-An AI tutor can give so much help that the student has little left to work out. We call this **over-scaffolding**. It can
-lead to **cognitive offloading**, where the student hands their thinking to the tutor.
+1. **[The eval](#the-eval)** measures over-scaffolding. It has a rubric, tutor messages labeled by Subject Matter Experts, and an
+   AI judge that applies the rubric.
+2. **[The prompt lab](#the-prompt-lab)** is a browser tool for exploring the eval, testing tutor prompts and tuning the judge.
+3. **[The tutor experiments](#tutor-experiments)** show how Eedi used both to improve its own tutor.
 
-For example, in one chat from the labeled data:
+## An example of over-scaffolding
+
+This is from one of the labeled chats:
 
 > **Tutor:** "If there are 4 circles for every 1 square, how many circles are there for 3 squares?"
 >
@@ -41,11 +42,6 @@ To see the whole chat, [open the prompt lab](https://eedi.github.io/tutor-prompt
 in patterns".
 
 ## The eval
-
-The included `data/scaffolding-judge-only.json` lab file includes labeled over scaffolding data, multiple iterations of an
-appropriate scaffolding judge and tutor tuning experiments. It includes read only Tutor versions. Their responses can be
-reviewed, labelled, and re-judged. Use New tutor on the Tutor page to write a tutor of your own. "Make review only" on a 
-version's card does the same to one version in any lab, and cannot be undone.
 
 ### Rubric and judge
 
@@ -148,6 +144,13 @@ The top bar runs Import · Data │ ↻ Tutor · Review ↻ │ Judge │ Export
 - **Judge** shows how each judge version performs on labeled data. For a selected version, analyze errors and create new variants 
   to improve performance on training data. Committing a judge version will score it against conversations marked as test data.
 - **Export** downloads your work from this browser to save progress or share with others.
+
+### The scaffolding lab file
+
+The included `data/scaffolding-judge-only.json` lab file includes labeled over scaffolding data, multiple iterations of an
+appropriate scaffolding judge and tutor tuning experiments. It includes read only Tutor versions. Their responses can be
+reviewed, labelled, and re-judged. Use New tutor on the Tutor page to write a tutor of your own. "Make review only" on a 
+version's card does the same to one version in any lab, and cannot be undone.
 
 ## Tutor experiments
 
